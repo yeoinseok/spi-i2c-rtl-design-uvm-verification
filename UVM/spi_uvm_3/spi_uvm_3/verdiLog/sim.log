@@ -1,0 +1,540 @@
+Command: /home/hedu11/eojin/spi_uvm/simv -sml=verdi +fsdb+gate=off -ucli2Proc -ucli -l /home/hedu11/eojin/spi_uvm/verdiLog/sim.log
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version W-2024.09-SP1_Full64; Runtime version W-2024.09-SP1_Full64;  Apr 19 00:43 2026
+Warning : License for product VCS-BASE-RUNTIME will expire within 3 days, on: 21-apr-2026.
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+<slp!&*()_+>
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+  ***********       IMPORTANT RELEASE NOTES         ************
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh<sls!&*()_+>line: 402<sls!&*()_+>time: 0 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+
+ucli% synUtils::getArch
+linux64
+ucli% loaddl -simv /tools/synopsys/verdi/W-2024.09-SP2/share/PLI/VCS/LINUXAMD64/libnovas.so LoadFSDBDumpCmd;LoadFSDBDumpCmd
+LoadFSDBDumpCmd success
+ucli% config ckptfsdbcheck off;config endofsim noexit;config onfail {enable all};config followactivescope on;catch {setUcliVerdiConnected};set watch::resultTagsForVerdiBP {<ucli_break_bp_status_begin> <ucli_break_bp_status_end>};set ucliCore::support_restore_through_stask_in_verdi 1;cbug::config pretty_print auto;fsdbDumpfile {/home/hedu11/eojin/spi_uvm/inter.fsdb} ;fsdbDumpflush ; 
+*Verdi* Loading libsscore_vcs202409.so
+FSDB Dumper for VCS, Release Verdi_W-2024.09-SP2, Linux x86_64/64bit, 03/03/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* : Create FSDB file '/home/hedu11/eojin/spi_uvm/inter.fsdb'
+*Verdi* : Flush all FSDB Files at 0 ps.
+
+ucli% synEnv::hasFataled
+0
+ucli% ucliCore::getToolPID
+3239856
+ucli% sps_interactive
+*Verdi* : Enable RPC Server(3239856)
+
+ucli% ucliCore::getToolPID
+3239856
+ucli% ucliCore::getToolPID
+3239856
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% puts $ucliCore::nativeUcliMode
+0
+
+ucli% ucliCore::getToolTopPID
+3239856
+ucli% pid
+3239868
+ucli% synUtils::sendTool -active {_icl_createSharedMemory /tmp/vcs_dve_general.hedu11.3239856 }
+
+ucli% if { [info vars watch::vcbp_str_len_limit_of_get_value] != ""} {set watch::vcbp_str_len_limit_of_get_value 1024}
+1024
+ucli% info command stateVerdiChangeCB
+
+ucli% proc stateVerdiChangeCB args { if {$ucliGUI::state eq "terminated"} {puts "\n<VERDI_Terminated>\n";catch {setVerdiSimTerminated}}}
+
+ucli% trace variable ucliGUI::state wu stateVerdiChangeCB
+
+ucli% if {[catch {rename synopsys::restore verdiHack::restore} ]} {puts "0"}
+
+ucli% proc synopsys::restore {args} { verdiHack::restore $args; puts "\n<VERDI_RESTORE>\n"}
+
+ucli% if {[catch {rename quit verdiHack::quit} ]} {puts "0"}
+
+ucli% proc quit {args} { if {[string length $args] == 0} { verdiHack::quit; } elseif {([string equal "-h" $args] == 1)||([string equal "-he" $args] == 1)||([string equal "-hel" $args] == 1)||([string equal "-help" $args] == 1)} { puts "\n quit           # Exit the simulation.\n \[-noprompt\]        (Exit the simulation and Verdi.)\n"} elseif {([string equal "-n" $args] == 1)||([string equal "-no" $args] == 1)||([string equal "-nop" $args] == 1)||([string equal "-nopr" $args] == 1)||([string equal "-nopro" $args] == 1)||([string equal "-noprom" $args] == 1)||([string equal "-nopromp" $args] == 1)||([string equal "-noprompt" $args] == 1)} { puts "\nVERDI_EXIT_N\n" } else { verdiHack::quit $args; } }
+
+ucli% if {[catch {rename exit verdiHack::exit} ]} {puts "0"}
+
+ucli% proc exit {args} { if {[string length $args] == 0} { verdiHack::exit; } elseif {([string equal "-h" $args] == 1)||([string equal "-he" $args] == 1)||([string equal "-hel" $args] == 1)||([string equal "-help" $args] == 1)} { puts "\n exit           # Exit the simulation.\n \[-noprompt\]        (Exit the simulation and Verdi.)\n"} elseif {([string equal "-n" $args] == 1)||([string equal "-no" $args] == 1)||([string equal "-nop" $args] == 1)||([string equal "-nopr" $args] == 1)||([string equal "-nopro" $args] == 1)||([string equal "-noprom" $args] == 1)||([string equal "-nopromp" $args] == 1)||([string equal "-noprompt" $args] == 1)} { puts "\nVERDI_EXIT_N\n" } else { verdiHack::exit $args; } }
+
+ucli% proc checkpoint::beforeRecreate {} { sps_interactive }
+
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% save::getUserdefinedProcs
+::stateVerdiChangeCB ::LoadFSDBDumpCmd
+ucli% info procs
+ipi_get_str fsdbDumpMDAByFile fsdbDumpMDA echo fsdbDumpMemNow fsdbAutoSwitchDumpfile unknown sps_interactive auto_import stat fsdbDumpfile setenv auto_execok pkg_mkIndex stateVerdiChangeCB fsdbDumpSingle proc_body ipi_begin fsdbDumpoff getenv fsdbDumplimit fsdbDumpPattern ipi_handle ipi_get_prop fsdbDumpvarsByFile fsdbDumpMDAInScope lminus ipi_sim_get ls auto_load_index proc_args fsdbAddRuntimeSignal fsdbDumpSC print_message_info ridbDump fsdbDumpSVAoff fsdbSuppress fsdbDumpvars help fsdbDumpMDAOnChange ipi_control auto_qualify fsdbDumpMem sourceSavedOnbreakHandler tclPkgUnknown printenv ipi_handle_by_name helpdoc fsdbDumpMemInScope fsdbDumpFinish is_true fsdbDumpon sh fsdbQueryInfo LoadFSDBDumpCmd fsdbDumpPSL fsdbDumpSVA ipi_end wrapperSpecmanSn fsdbDumpSVAon fsdbDumpClassObjectByFile is_false auto_load fsdbDumpPSLon ipi_get_int64 fsdbSubstituteHier ipi_get_value ipi_iterate exit fsdbDumpMemInFile tclLog fsdbDumpflush get_unix_variable mem_debug ipi_scan fsdbDumpPSLoff fsdbDumpClassObject fsdbDumpvarsToFile set_unix_variable bgerror fsdbDumpStrength add_group fsdbSwitchDumpfile source add_wave sos_fsdbDumpvars ipi_set_prop unsetenv fsdbDumpvarsES readline fsdbDisplay ipi_handle_free set_group ipi_get quit define_proc_attributes tclPkgSetup fsdbDumpMDANow ipi_init_play_tcl fsdbDumpIO
+ucli% info commands
+ipi_get_str cchange subst fsdbDumpMDAByFile pwd cshow guiSource fsdbDumpMDA echo fsdbDumpMemNow fsdbAutoSwitchDumpfile ucliConnectToSharedMem unknown ucliIsScriptPauseByVerdi lrange sps_interactive auto_import setVerdiSimTerminated coverage case stat fsdbDumpfile break setenv dump auto_execok msglog linsert pkg_mkIndex dumplist catch stateVerdiChangeCB mpformat fsdbDumpSingle if join detach_sim halt proc_body abortScriptAfterDetachVerdi report_violations which lp_show ipi_begin pause dve_help fsdbDumpoff format getenv listing fsdbDumplimit package binary trace ctimeout onbreak after flush fsdbDumpPattern step restore ipi_handle power continue get_command_option_values force try foreach ipi_get_prop fsdbDumpvarsByFile lrepeat tailcall unset fsdbDumpMDAInScope lminus ipi_sim_get interp write_app_var lindex stack yield ls resetInterruptCount runAfterDetachVerdi eof saif list printvar create_command_group keysFileChangeCB virtual auto_load_index checkpoint proc_args finish fsdbAddRuntimeSignal cgettimeout sexpr lsearch fblocked fsdbDumpSC fanin lappend print_message_info proc cextract ridbDump writelist get_defined_commands cdump fsdbDumpSVAoff fsdbSuppress man set_sig_vas_in_waiting_input fconfigure fsdbDumpvars help fsdbDumpMDAOnChange ipi_control switch auto_qualify fsdbDumpMem mpexpr status sourceSavedOnbreakHandler tclPkgUnknown close printenv ipi_handle_by_name helpdoc thread lreverse set read fsdbDumpMemInScope initAttachableFile unalias fsdbDumpFinish setVerdiAttachable seek while set_cle_options is_true set_message_info writeKeyLog cbug fsdbDumpon find_forces yieldto sh start_verdi load fsdbQueryInfo memory sn vcsExecFuncInSharedObject cenable history puts gdb loadSharedObject tblog assertion resume _synopsys_cci_unalias socket tell open get_message_ids cadd exec pid stop LoadFSDBDumpCmd unloadSharedObject redirect fsdbDumpPSL throw fsdbDumpSVA ipi_end return ace wrapperSpecmanSn error fsdbDumpSVAon split fsdbDumpClassObjectByFile is_false array ucliAttachedByVerdi vbus get lreplace concat coroutine fcopy update parse_proc_arguments report_app_var run search setUcliVerdiStatus for append auto_load fsdbDumpPSLon ucliLaunchVerdi alias logFileChangeCB scan setUcliVerdiConnected apply abort set_current_command_mode release zlib chan loads _spw_define_proc_attributes ipi_get_int64 onerror print_suppressed_messages scope fileevent fsdbSubstituteHier inputFileChangeCB regexp resultTagsForVerdiCB set_app_var ipi_get_value cdelete upvar ipi_iterate save encoding onfail exit fsdbDumpMemInFile incr tclLog fsdbDumpflush get_message_info get_unix_variable show senv glob mem_debug ipi_scan GUIsource config fsdbDumpPSLoff time eval lassign fsdbDumpClassObject gets fsdbDumpvarsToFile tcl_exit set_unix_variable restart start change llength variable constraints xprop bgerror fsdbDumpStrength call clock info apropos add_group fsdbSwitchDumpfile ucliDetachVerdi source GUI_tcl_shell_puts global tcheck initreg add_wave report_timing sos_fsdbDumpvars ipi_set_prop next drivers cd file lmap unload namespace loaddl unsetenv get_app_var fsdbDumpvarsES suppress_message vwait dict readline fsdbDisplay uplevel ipi_handle_free date set_group lset rename ipi_get quit sh_list_key_bindings do unsuppress_message define_proc_attributes error_info tclPkgSetup expr printPromptStr regsub onCheckpointCB csave fsdbDumpMDANow dtl_load ipi_init_play_tcl lsort fsdbDumpIO doFileChangeCB _synopsys_cci_alias writeHistoryLog cdisable string
+ucli% set ucliCore::resultTagsForVerdi [list <?special_verdi_begin?> <?special_verdi_end?>]
+<?special_verdi_begin?> <?special_verdi_end?>
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% if {[catch {get uvm_pkg.UVM_VERSION_STRING} result] == 0} {puts $result}
+
+ucli% senv hasTB
+1
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% fsdbDumpflush 
+*Verdi* : Flush all FSDB Files at 0 ps.
+
+ucli% senv
+activeDomain: Verilog
+activeFile: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/uvm_pkg.sv
+activeFrame: -1
+activeLine: 28
+activeScope: uvm_pkg
+activeThread: 0
+endCol: 0
+file: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/uvm_pkg.sv
+frame: -1
+fsdbFilename: 
+hasTB: 1
+inputFilename: 
+keyFilename: ucli.key
+line: 28
+logFilename: /home/hedu11/eojin/spi_uvm/verdiLog/sim.log
+macroIndex: -1
+macroOffset: -1
+pid: 3239856
+scope: uvm_pkg
+startCol: 0
+state: stopped
+thread: 0
+time: 0
+timePrecision: 1 ps
+vcdFilename: 
+vpdFilename:
+ucli% puts $::ucliCore::cbug_active
+0
+
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% checkpoint -list -all
+There are no checkpoints present.
+ucli% stop
+No stop points are set
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% fsdbDumpvars 1 "tb_spi.s_if"  +all +trace_process;fsdbDumpflush 
+*Verdi* : Begin traversing the scope (tb_spi.s_if), layer (1).
+*Verdi* : Enable +trace_process and +all dumping.
+*Verdi* : End of traversing.
+*Verdi* : Flush all FSDB Files at 0 ps.
+
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% run
+<slp!&*()_+>
+UVM_INFO @ 0: reporter [RNTST] Running test spi_test...
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh<sls!&*()_+>line: 504<sls!&*()_+>time: 0 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 0: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 0 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_test.sv(27) @ 0: uvm_test_top [spi_test] SPI Mode 0 íì¤í¸ ìì!
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_test.sv<sls!&*()_+>line: 27<sls!&*()_+>time: 0 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(63) @ 0: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 data set start
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 0 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 15000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=0, s_tx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 15000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 20000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 38, s_tx_data = 151
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 20000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 20000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 38, s_tx_data = 151
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 20000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 20000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=38,  s_tx_data=151
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 20000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 1515000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=151, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 1515000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 00, M_RX: 97
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 1515000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 38, s_tx_data = 151
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 1515000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 232, s_tx_data = 21
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 1515000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 232, s_tx_data = 21
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 1515000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=232,  s_tx_data=21
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 1515000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 1515000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 1535000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=232, s_tx_data=21
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 1535000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 2995000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 2995000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: e8, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 2995000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 15, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 2995000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 232, s_tx_data = 21
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 2995000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 88, s_tx_data = 4
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 2995000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 88, s_tx_data = 4
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 2995000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=88,  s_tx_data=4
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 2995000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 2995000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 3015000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=88, s_tx_data=4
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 3015000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 4475000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 4475000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 58, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 4475000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 04, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 4475000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 88, s_tx_data = 4
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 4475000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 254, s_tx_data = 197
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 4475000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 254, s_tx_data = 197
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 4475000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=254,  s_tx_data=197
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 4475000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 4475000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 4495000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=254, s_tx_data=197
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 4495000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 5955000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 5955000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: fe, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 5955000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: c5, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 5955000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 254, s_tx_data = 197
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 5955000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 70, s_tx_data = 138
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 5955000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 70, s_tx_data = 138
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 5955000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=70,  s_tx_data=138
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 5955000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 5955000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 5975000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=70, s_tx_data=138
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 5975000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 7435000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 7435000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 46, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 7435000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 8a, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 7435000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 70, s_tx_data = 138
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 7435000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 30, s_tx_data = 101
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 7435000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 30, s_tx_data = 101
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 7435000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=30,  s_tx_data=101
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 7435000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 7435000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 7455000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=30, s_tx_data=101
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 7455000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 8915000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 8915000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 1e, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 8915000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 65, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 8915000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 30, s_tx_data = 101
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 8915000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 95, s_tx_data = 30
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 8915000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 95, s_tx_data = 30
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 8915000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=95,  s_tx_data=30
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 8915000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 8915000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 8935000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=95, s_tx_data=30
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 8935000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 10395000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 10395000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 5f, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 10395000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 1e, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 10395000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 95, s_tx_data = 30
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 10395000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 47, s_tx_data = 51
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 10395000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 47, s_tx_data = 51
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 10395000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=47,  s_tx_data=51
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 10395000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 10395000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 10415000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=47, s_tx_data=51
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 10415000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 11875000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 11875000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 2f, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 11875000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 33, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 11875000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 47, s_tx_data = 51
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 11875000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 93, s_tx_data = 50
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 11875000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 93, s_tx_data = 50
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 11875000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=93,  s_tx_data=50
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 11875000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 11875000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 11895000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=93, s_tx_data=50
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 11895000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 13355000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 13355000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 5d, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 13355000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: 32, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 13355000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 93, s_tx_data = 50
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(36) @ 13355000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 29, s_tx_data = 169
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(30) @ 13355000: uvm_test_top.env.agt.drv [spi_driver] DRIVER ìì´í ìì  ìë£ : m_tx_data = 29, s_tx_data = 169
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 30<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_driver.sv(61) @ 13355000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=29,  s_tx_data=169
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_driver.sv<sls!&*()_+>line: 61<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(24) @ 13355000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 24<sls!&*()_+>time: 13355000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(42) @ 13375000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=29, s_tx_data=169
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 42<sls!&*()_+>time: 13375000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_monitor.sv(49) @ 14835000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_monitor.sv<sls!&*()_+>line: 49<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 14835000: uvm_test_top.env.scd [FAIL_MS] M->S ë°ì´í° ë¶ì¼ì¹! M_TX: 1d, S_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 25<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 14835000: uvm_test_top.env.scd [FAIL_SM] S->M ë°ì´í° ë¶ì¼ì¹! S_TX: a9, M_RX: 00
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_scoreboard.sv<sls!&*()_+>line: 33<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_sequence.sv(42) @ 14835000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 29, s_tx_data = 169
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/seq/uvm_sequence_item.svh<sls!&*()_+>line: 439<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO ./tb/spi_test.sv(29) @ 14835000: uvm_test_top [spi_test] SPI Mode 0 íì¤í¸ ìë£!
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: ./tb/spi_test.sv<sls!&*()_+>line: 29<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 14835000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh<sls!&*()_+>line: 431<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 14835000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_catcher.svh<sls!&*()_+>line: 705<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+<slp!&*()_+>
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 14835000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   77
+UVM_WARNING :    0
+UVM_ERROR :   19
+UVM_FATAL :    0
+** Report counts by id
+[FAIL_MS]     9
+[FAIL_SM]    10
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[mode0_sequence]    21
+[spi_driver]    20
+[spi_monitor]    30
+[spi_test]     2
+
+<slb!&*()_+>---<sls!&*()_+>loc: -1<sls!&*()_+>src: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh<sls!&*()_+>line: 524<sls!&*()_+>time: 14835000 ps<sls!&*()_+>length: 0<sls!&*()_+>...<sls!&*()_+><sle!&*()_+>
+$finish called from file "/tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time             14835000
+Simulation complete, time is 14835000 ps.
+uvm_root.svh, 527 :     $finish;
+
+ucli% synEnv::hasFataled
+0
+ucli% ucliCore::getToolPID
+3239856
+ucli% save::getUserdefinedProcs
+::stateVerdiChangeCB ::LoadFSDBDumpCmd
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% fsdbDumpflush 
+*Verdi* : Flush all FSDB Files at 14,835,000 ps.
+
+ucli% senv
+activeDomain: TB
+activeFile: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh
+activeFrame: 2
+activeLine: 527
+activeScope: uvm_pkg.\uvm_root::run_test 
+activeThread: 29
+endCol: 0
+file: /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh
+frame: 2
+fsdbFilename: 
+hasTB: 1
+inputFilename: 
+keyFilename: ucli.key
+line: 527
+logFilename: /home/hedu11/eojin/spi_uvm/verdiLog/sim.log
+macroIndex: -1
+macroOffset: -1
+pid: 3239856
+scope: uvm_pkg.\uvm_root::run_test 
+startCol: 0
+state: stopped
+thread: 29
+time: 14835000
+timePrecision: 1 ps
+vcdFilename: 
+vpdFilename:
+ucli% puts $::ucliCore::cbug_active
+0
+
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% checkpoint -list -all
+There are no checkpoints present.
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% stop
+No stop points are set
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% fsdbDumpvars 1 "tb_spi.u_spi_slave"  +all +trace_process;fsdbDumpflush 
+*Verdi* : Begin traversing the scope (tb_spi.u_spi_slave), layer (1).
+*Verdi* : Enable +trace_process and +all dumping.
+*Verdi* : End of traversing.
+*Verdi* : Flush all FSDB Files at 14,835,000 ps.
+
+ucli% if {[catch {ucliCore::setFocus tool}]} {}
+
+ucli% finish; quit
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 14835000 ps
+CPU Time:      0.380 seconds;       Data structure size:   0.6Mb
+Sun Apr 19 00:49:17 2026
+
+<VERDI_Terminated>
+

@@ -1,0 +1,34 @@
+verdiSetActWin -dock widgetDock_<Watch>
+simSetSimulator "-vcssv" -exec "simv" -args
+debImport "-covdir" "coverage.vdb" "-dbdir" "simv.daidir"
+wvCreateWindow
+wvOpenFile -win $_nWave2 {/home/hedu11/eojin/spi_uvm/novas.fsdb}
+verdiSetActWin -win $_nWave2
+verdiWindowResize -win $_Verdi_1 "8" "31" "2560" "1369"
+verdiSetActWin -dock widgetDock_MTB_SOURCE_TAB_1
+srcTBInvokeSim
+verdiSetActWin -win $_InteractiveConsole_3
+verdiDockWidgetSetCurTab -dock windowDock_nWave_2
+verdiSetActWin -win $_nWave2
+srcHBDrag -win $_nTrace1
+verdiSetActWin -dock widgetDock_<Inst._Tree>
+wvDumpScope "tb_spi.s_if"
+wvSetPosition -win $_nWave2 {("s_if(spi_if)" 0)}
+wvRenameGroup -win $_nWave2 {G1} {s_if(spi_if)}
+wvAddSignal -win $_nWave2 "/tb_spi/s_if/clk" "/tb_spi/s_if/reset" \
+           "/tb_spi/s_if/cpol" "/tb_spi/s_if/cpha" \
+           "/tb_spi/s_if/clk_div\[7:0\]" "/tb_spi/s_if/start" \
+           "/tb_spi/s_if/m_tx_data\[7:0\]" "/tb_spi/s_if/m_rx_data\[7:0\]" \
+           "/tb_spi/s_if/m_done" "/tb_spi/s_if/m_busy" "/tb_spi/s_if/sclk" \
+           "/tb_spi/s_if/cs_n" "/tb_spi/s_if/mosi" "/tb_spi/s_if/miso" \
+           "/tb_spi/s_if/s_tx_data\[7:0\]" "/tb_spi/s_if/s_rx_data\[7:0\]" \
+           "/tb_spi/s_if/s_done" "/tb_spi/s_if/s_busy"
+wvSetPosition -win $_nWave2 {("s_if(spi_if)" 0)}
+wvSetPosition -win $_nWave2 {("s_if(spi_if)" 18)}
+wvSetPosition -win $_nWave2 {("s_if(spi_if)" 18)}
+wvSetPosition -win $_nWave2 {("G2" 0)}
+wvSelectGroup -win $_nWave2 {G2}
+verdiSetActWin -win $_nWave2
+srcTBRunSim
+wvZoomAll -win $_nWave2
+debExit

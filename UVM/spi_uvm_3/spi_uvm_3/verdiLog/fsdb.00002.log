@@ -1,0 +1,5 @@
+#######################################################################################
+# fsdb.xxxxx.log : log primitive debug message of FSDB Reader
+# This is for R&D to analyze when there are issues happening when FSDB reading
+# The corresponding FSDB file is /home/hedu11/eojin/spi_uvm/inter.fsdb
+#######################################################################################

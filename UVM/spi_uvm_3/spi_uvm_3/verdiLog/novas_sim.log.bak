@@ -1,0 +1,176 @@
+Invoking simulator...
+Verdi>simv -sml=verdi +fsdb+gate=off -ucli2Proc -ucli
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version W-2024.09-SP1_Full64; Runtime version W-2024.09-SP1_Full64;  Apr 19 00:39 2026
+Warning : License for product VCS-BASE-RUNTIME will expire within 3 days, on: 21-apr-2026.
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+  ***********       IMPORTANT RELEASE NOTES         ************
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+*Verdi* Loading libsscore_vcs202409.so
+FSDB Dumper for VCS, Release Verdi_W-2024.09-SP2, Linux x86_64/64bit, 03/03/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* : Create FSDB file '/home/hedu11/eojin/spi_uvm/inter.fsdb'
+*Verdi* : Flush all FSDB Files at 0 ps.
+*Verdi* : Enable RPC Server(3237828)
+Verdi>fsdbDumpvars 1 "tb_spi.s_if"  +all +trace_process;fsdbDumpflush 
+
+*Verdi* : Begin traversing the scope (tb_spi.s_if), layer (1).
+*Verdi* : Enable +trace_process and +all dumping.
+*Verdi* : End of traversing.
+*Verdi* : Flush all FSDB Files at 0 ps.
+
+Verdi>run
+UVM_INFO @ 0: reporter [RNTST] Running test spi_test...
+UVM_INFO ./tb/spi_monitor.sv(24) @ 0: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_test.sv(27) @ 0: uvm_test_top [spi_test] SPI Mode 0 테스트 시작!
+UVM_INFO ./tb/spi_sequence.sv(63) @ 0: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 data set start
+UVM_INFO ./tb/spi_monitor.sv(42) @ 15000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=0, s_tx_data=0
+UVM_INFO ./tb/spi_sequence.sv(36) @ 20000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 38, s_tx_data = 151
+UVM_INFO ./tb/spi_driver.sv(30) @ 20000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 38, s_tx_data = 151
+UVM_INFO ./tb/spi_driver.sv(61) @ 20000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=38,  s_tx_data=151
+UVM_INFO ./tb/spi_monitor.sv(49) @ 1515000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=151, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 1515000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 00, M_RX: 97
+UVM_INFO ./tb/spi_sequence.sv(42) @ 1515000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 38, s_tx_data = 151
+UVM_INFO ./tb/spi_sequence.sv(36) @ 1515000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 232, s_tx_data = 21
+UVM_INFO ./tb/spi_driver.sv(30) @ 1515000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 232, s_tx_data = 21
+UVM_INFO ./tb/spi_driver.sv(61) @ 1515000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=232,  s_tx_data=21
+UVM_INFO ./tb/spi_monitor.sv(24) @ 1515000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 1535000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=232, s_tx_data=21
+UVM_INFO ./tb/spi_monitor.sv(49) @ 2995000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 2995000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: e8, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 2995000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 15, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 2995000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 232, s_tx_data = 21
+UVM_INFO ./tb/spi_sequence.sv(36) @ 2995000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 88, s_tx_data = 4
+UVM_INFO ./tb/spi_driver.sv(30) @ 2995000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 88, s_tx_data = 4
+UVM_INFO ./tb/spi_driver.sv(61) @ 2995000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=88,  s_tx_data=4
+UVM_INFO ./tb/spi_monitor.sv(24) @ 2995000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 3015000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=88, s_tx_data=4
+UVM_INFO ./tb/spi_monitor.sv(49) @ 4475000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 4475000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 58, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 4475000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 04, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 4475000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 88, s_tx_data = 4
+UVM_INFO ./tb/spi_sequence.sv(36) @ 4475000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 254, s_tx_data = 197
+UVM_INFO ./tb/spi_driver.sv(30) @ 4475000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 254, s_tx_data = 197
+UVM_INFO ./tb/spi_driver.sv(61) @ 4475000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=254,  s_tx_data=197
+UVM_INFO ./tb/spi_monitor.sv(24) @ 4475000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 4495000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=254, s_tx_data=197
+UVM_INFO ./tb/spi_monitor.sv(49) @ 5955000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 5955000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: fe, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 5955000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: c5, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 5955000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 254, s_tx_data = 197
+UVM_INFO ./tb/spi_sequence.sv(36) @ 5955000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 70, s_tx_data = 138
+UVM_INFO ./tb/spi_driver.sv(30) @ 5955000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 70, s_tx_data = 138
+UVM_INFO ./tb/spi_driver.sv(61) @ 5955000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=70,  s_tx_data=138
+UVM_INFO ./tb/spi_monitor.sv(24) @ 5955000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 5975000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=70, s_tx_data=138
+UVM_INFO ./tb/spi_monitor.sv(49) @ 7435000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 7435000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 46, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 7435000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 8a, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 7435000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 70, s_tx_data = 138
+UVM_INFO ./tb/spi_sequence.sv(36) @ 7435000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 30, s_tx_data = 101
+UVM_INFO ./tb/spi_driver.sv(30) @ 7435000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 30, s_tx_data = 101
+UVM_INFO ./tb/spi_driver.sv(61) @ 7435000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=30,  s_tx_data=101
+UVM_INFO ./tb/spi_monitor.sv(24) @ 7435000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 7455000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=30, s_tx_data=101
+UVM_INFO ./tb/spi_monitor.sv(49) @ 8915000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 8915000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 1e, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 8915000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 65, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 8915000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 30, s_tx_data = 101
+UVM_INFO ./tb/spi_sequence.sv(36) @ 8915000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 95, s_tx_data = 30
+UVM_INFO ./tb/spi_driver.sv(30) @ 8915000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 95, s_tx_data = 30
+UVM_INFO ./tb/spi_driver.sv(61) @ 8915000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=95,  s_tx_data=30
+UVM_INFO ./tb/spi_monitor.sv(24) @ 8915000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 8935000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=95, s_tx_data=30
+UVM_INFO ./tb/spi_monitor.sv(49) @ 10395000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 10395000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 5f, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 10395000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 1e, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 10395000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 95, s_tx_data = 30
+UVM_INFO ./tb/spi_sequence.sv(36) @ 10395000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 47, s_tx_data = 51
+UVM_INFO ./tb/spi_driver.sv(30) @ 10395000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 47, s_tx_data = 51
+UVM_INFO ./tb/spi_driver.sv(61) @ 10395000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=47,  s_tx_data=51
+UVM_INFO ./tb/spi_monitor.sv(24) @ 10395000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 10415000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=47, s_tx_data=51
+UVM_INFO ./tb/spi_monitor.sv(49) @ 11875000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 11875000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 2f, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 11875000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 33, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 11875000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 47, s_tx_data = 51
+UVM_INFO ./tb/spi_sequence.sv(36) @ 11875000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 93, s_tx_data = 50
+UVM_INFO ./tb/spi_driver.sv(30) @ 11875000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 93, s_tx_data = 50
+UVM_INFO ./tb/spi_driver.sv(61) @ 11875000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=93,  s_tx_data=50
+UVM_INFO ./tb/spi_monitor.sv(24) @ 11875000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 11895000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=93, s_tx_data=50
+UVM_INFO ./tb/spi_monitor.sv(49) @ 13355000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 13355000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 5d, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 13355000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: 32, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 13355000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 93, s_tx_data = 50
+UVM_INFO ./tb/spi_sequence.sv(36) @ 13355000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 start item! m_tx_data = 29, s_tx_data = 169
+UVM_INFO ./tb/spi_driver.sv(30) @ 13355000: uvm_test_top.env.agt.drv [spi_driver] DRIVER 아이템 수신 완료 : m_tx_data = 29, s_tx_data = 169
+UVM_INFO ./tb/spi_driver.sv(61) @ 13355000: uvm_test_top.env.agt.drv [spi_driver] DRIVER DATA SET COMPLET : cpol=0, cpha=0, clk_div=8, m_tx_data=29,  s_tx_data=169
+UVM_INFO ./tb/spi_monitor.sv(24) @ 13355000: uvm_test_top.env.agt.mon [spi_monitor] ***** SPI MONITORING *****
+UVM_INFO ./tb/spi_monitor.sv(42) @ 13375000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_tx_data=29, s_tx_data=169
+UVM_INFO ./tb/spi_monitor.sv(49) @ 14835000: uvm_test_top.env.agt.mon [spi_monitor] MONITORING : m_rx_data=0, s_rx_data=0
+UVM_ERROR ./tb/spi_scoreboard.sv(25) @ 14835000: uvm_test_top.env.scd [FAIL_MS] M->S 데이터 불일치! M_TX: 1d, S_RX: 00
+UVM_ERROR ./tb/spi_scoreboard.sv(33) @ 14835000: uvm_test_top.env.scd [FAIL_SM] S->M 데이터 불일치! S_TX: a9, M_RX: 00
+UVM_INFO ./tb/spi_sequence.sv(42) @ 14835000: uvm_test_top.env.agt.sqr@@seq [mode0_sequence] mode0 finish item! m_tx_data = 29, s_tx_data = 169
+UVM_INFO ./tb/spi_test.sv(29) @ 14835000: uvm_test_top [spi_test] SPI Mode 0 테스트 완료!
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 14835000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 14835000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 14835000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   77
+UVM_WARNING :    0
+UVM_ERROR :   19
+UVM_FATAL :    0
+** Report counts by id
+[FAIL_MS]     9
+[FAIL_SM]    10
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[mode0_sequence]    21
+[spi_driver]    20
+[spi_monitor]    30
+[spi_test]     2
+
+$finish called from file "/tools/synopsys/vcs/W-2024.09-SP1/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time             14835000
+Simulation complete, time is 14835000 ps.
+uvm_root.svh, 527 :     $finish;
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 14835000 ps
+CPU Time:      0.180 seconds;       Data structure size:   0.6Mb
+Sun Apr 19 00:39:35 2026
+debExit
